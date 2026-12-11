@@ -1,0 +1,82 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/site";
+
+// B-F022 (numbers, without the outdated "9 років"), B-F009 (reasons, wording of the client's site)
+const numbers = [
+  { n: "2011", c: "рік, з якого почалася історія «Азбуки Світу»" },
+  { n: "14 000+", c: "випускників мовних курсів" },
+  { n: "2000", c: "сторінок перекладаємо щодня" },
+];
+const reasons = [
+  "Ліцензія Міністерства освіти",
+  "Гнучкий графік",
+  "Усі викладачі та перекладачі — магістри філології",
+  "Наші сертифікати визнаються за кордоном",
+  "Заняття з носіями мови",
+];
+---
+<Section id="pro-nas" rec="U-R006,U-R009" class="about on-dark" label="Про нас">
+  <div class="container about__inner">
+    <header class="about__head">
+      <h2 class="about__title">Про нас</h2>
+      <p class="about__pometa">походження: Львів, 2011</p>
+    </header>
+
+    <dl class="numbers">
+      {numbers.map((x) => (
+        <div class="number">
+          <dt class="number__n">{x.n}</dt>
+          <dd class="number__c">{x.c}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="reasons">
+      <h3 class="reasons__title">Чому нам довіряють</h3>
+      <ol class="reasons__list" role="list">
+        {reasons.map((r, i) => (
+          <li class="reason"><span class="reason__n" aria-hidden="true">{i + 1}</span><span>{r}</span></li>
+        ))}
+      </ol>
+      <p class="reasons__more">
+        <FutureLink note={FUTURE}>Ліцензія та сертифікати</FutureLink>
+        <FutureLink note={FUTURE}>Відгуки</FutureLink>
+      </p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.about) { background: var(--color-dark); color: var(--color-on-dark); margin-top: var(--section-gap); padding-block: var(--section-gap); }
+  .about__inner { display: grid; gap: var(--s6); }
+  .about__head { display: grid; gap: var(--s1); }
+  .about__title { font-size: var(--fs-h2); font-weight: 800; line-height: 1.05; }
+  .about__pometa { font-style: italic; font-size: var(--fs-note); color: var(--color-on-dark-muted); }
+
+  .numbers { display: grid; gap: var(--s5); margin: 0; }
+  .number { display: grid; gap: var(--s1); border-top: 1px solid var(--color-muted); padding-top: var(--s3); }
+  .number__n {
+    font-family: var(--font-display); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: var(--fs-big); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums;
+  }
+  .number__c { margin: 0; font-size: var(--fs-body); color: var(--color-on-dark); max-width: 22ch; }
+
+  .reasons { display: grid; gap: var(--s3); }
+  .reasons__title { font-size: var(--fs-h3); }
+  .reasons__list { display: grid; gap: 0; }
+  .reason { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--s2); padding-block: var(--s2); border-bottom: 1px solid var(--color-muted); }
+  .reason__n { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--color-on-dark-muted); }
+  .reasons__more { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); color: var(--color-on-dark-muted); }
+  .reasons__more :global(.future-link) { min-height: 44px; }
+
+  @media (min-width: 768px) {
+    .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  }
+  @media (min-width: 1024px) {
+    .about__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); }
+    .about__head, .numbers { grid-column: 1 / -1; }
+    .reasons { grid-column: 3 / span 10; }
+  }
+</style>

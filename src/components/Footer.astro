@@ -1,0 +1,42 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, emails, socials, FUTURE } from "../data/site";
+const spec = [1, 2, 3, 4, 5, 6, 7];
+---
+<footer class="site-footer">
+  <div class="footer__strip" aria-hidden="true">{spec.map((n) => <span class={`footer__s footer__s${n}`}></span>)}</div>
+  <div class="container footer__inner">
+    <a class="footer__logo" href="#top" aria-label="Азбука Світу, на початок сторінки"><Logo size={36} /></a>
+    <p class="footer__line">Мовні курси, бюро перекладів і підготовка до іспитів у Львові; онлайн по всій Україні.</p>
+    <ul class="footer__links" role="list">
+      <li><a class="link tel" href={phones.general.tel}>{phones.general.display}</a></li>
+      <li><a class="link" href={`mailto:${emails[0]}`}>{emails[0]}</a></li>
+      {socials.map((s) => <li><a class="link" href={s.href} target="_blank" rel="noopener noreferrer">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+    </ul>
+    <p class="footer__copy">© Азбука Світу, з 2011 року</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-bg); color: var(--color-text); }
+  .footer__strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); height: 6px; }
+  .footer__s1 { background: var(--spec-1); }
+  .footer__s2 { background: var(--spec-2); }
+  .footer__s3 { background: var(--spec-3); }
+  .footer__s4 { background: var(--spec-4); }
+  .footer__s5 { background: var(--spec-5); }
+  .footer__s6 { background: var(--spec-6); }
+  .footer__s7 { background: var(--spec-7); }
+  .footer__inner { display: grid; gap: var(--s3); padding-block: var(--s5) var(--s5); font-size: var(--fs-small); }
+  .footer__logo { justify-self: start; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; border-radius: 2px; }
+  .footer__line { color: var(--color-muted); max-width: 48ch; }
+  .footer__links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+  .footer__links li { display: flex; align-items: center; min-height: 44px; }
+  .footer__copy { color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .footer__inner { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s5); }
+    .footer__links { grid-column: 1 / -1; }
+  }
+</style>

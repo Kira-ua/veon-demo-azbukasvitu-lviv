@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Kursy from "../components/Kursy.astro";
+import Pereklady from "../components/Pereklady.astro";
+import Ispyty from "../components/Ispyty.astro";
+import ProNas from "../components/ProNas.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phones, emails, addresses, socials } from "../data/site";
+
+const title = "Мовні курси, переклади, IELTS і ЗНО у Львові — Азбука Світу";
+const description = "Курси 10 мов для дорослих, дітей і бізнесу, онлайн. Нотаріальний переклад, апостиль, легалізація. IELTS, TOEFL, ЗНО. Сахарова, 42 і Сихівська, 14.";
+
+// SEO-R008: only facts from veon/client.json (no rating, hours, prices or licence number)
+const ld = {
+  "@context": "https://schema.org",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  name: "Азбука Світу",
+  description: "Мовні курси, бюро перекладів і підготовка до іспитів у Львові",
+  foundingDate: "2011",
+  areaServed: ["Львів", "Україна"],
+  telephone: [...phones.kursy, ...phones.pereklady, phones.general].map((p) => p.tel.replace("tel:", "")),
+  email: emails,
+  address: addresses.map((a) => ({ "@type": "PostalAddress", streetAddress: a.street, addressLocality: "Львів", addressCountry: "UA" })),
+  sameAs: socials.map((s) => s.href),
+  knowsLanguage: ["uk", "en", "de", "pl", "it", "es", "fr", "cs", "zh", "ja"],
+};
+---
+<Base lang="uk" title={title} description={description} rec="SEO-R006">
+  <script slot="head" type="application/ld+json" data-rec="SEO-R008" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Kursy />
+  <Pereklady />
+  <Ispyty />
+  <ProNas />
+  <Kontakty />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

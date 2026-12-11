@@ -1,0 +1,36 @@
+---
+// Redrawn mark of the client's logo (seven slanted stripes in a circle, colours from concept.md 5.2)
+// plus a text wordmark. Temporary until the client sends the vector original (decisions.md).
+interface Props { size?: number; class?: string; }
+const { size = 40, class: cls } = Astro.props;
+const uid = "lm" + Math.random().toString(36).slice(2, 8);
+const stripes = [1, 2, 3, 4, 5, 6, 7];
+---
+<span class:list={["logo", cls]}>
+  <svg class="logo__mark" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id={uid}><circle cx="50" cy="50" r="44" /></clipPath>
+    </defs>
+    <g clip-path={`url(#${uid})`}>
+      <g transform="rotate(5 50 50)">
+        {stripes.map((n, i) => (
+          <rect class={`logo__s logo__s${n}`} x={6.5 + i * 12.6} y="-6" width="10.4" height="112" rx="5.2" />
+        ))}
+      </g>
+    </g>
+  </svg>
+  <span class="logo__word">Азбука Світу</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .logo__mark { flex: none; }
+  .logo__word { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); line-height: 1; letter-spacing: -0.01em; color: var(--color-text); white-space: nowrap; }
+  .logo__s1 { fill: var(--spec-1); }
+  .logo__s2 { fill: var(--spec-2); }
+  .logo__s3 { fill: var(--spec-3); }
+  .logo__s4 { fill: var(--spec-4); }
+  .logo__s5 { fill: var(--spec-5); }
+  .logo__s6 { fill: var(--spec-6); }
+  .logo__s7 { fill: var(--spec-7); }
+</style>

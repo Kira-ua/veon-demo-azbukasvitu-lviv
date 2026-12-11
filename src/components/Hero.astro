@@ -1,0 +1,112 @@
+---
+import Section from "./Section.astro";
+import { phones } from "../data/site";
+
+const senses = [
+  { n: 1, svc: "svc-kursy", href: "#kursy", title: "Вивчити мову", gloss: "10 мов, 50 рівнів; для дорослих, дітей і бізнесу, онлайн", label: "Мовні курси", phone: phones.kursy[0] },
+  { n: 2, svc: "svc-pereklady", href: "#pereklady", title: "Перекласти документ", gloss: "нотаріально, апостиль, легалізація; понад 99 мов", label: "Бюро перекладів", phone: phones.pereklady[0] },
+  { n: 3, svc: "svc-ispyty", href: "#ispyty", title: "Скласти іспит", gloss: "підготовка до IELTS, TOEFL і ЗНО", label: "Підготовка до іспитів", phone: phones.kursy[0] },
+];
+---
+<Section id="hero" rec="U-R001,SEO-R002,SEO-R003,MA-R002" class="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__h1"><span class="hero__word">Азбука Світу</span><span class="hero__def"> — мовні курси, бюро перекладів і підготовка до іспитів у Львові</span></h1>
+    <p class="hero__pometa pometa">два офіси у Львові, Сахарова і Сихів; онлайн по всій Україні; з 2011 року</p>
+
+    <ol class="senses" role="list" aria-label="Оберіть, що вам потрібно">
+      {senses.map((s, i) => (
+        <li class:list={["sense", s.svc]} style={`--i:${i}`}>
+          <span class="sense__tab" aria-hidden="true"></span>
+          <span class="sense__n" aria-hidden="true">{s.n}</span>
+          <div class="sense__body">
+            <a class="sense__title" href={s.href}>{s.title}</a>
+            <p class="sense__gloss">{s.gloss}</p>
+            <a class="sense__tel tel" href={s.phone.tel}><span class="visually-hidden">{s.label}, телефон: </span>{s.phone.display}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { padding-block: var(--s3) var(--s5); }
+  .hero__inner { display: grid; gap: var(--s2); }
+  .hero__h1 { display: grid; gap: var(--s2); font-weight: 400; max-width: 62rem; }
+  .hero__word {
+    font-family: var(--font-display); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: var(--fs-word); line-height: 0.95; letter-spacing: -0.02em; color: var(--color-text);
+  }
+  .hero__def {
+    font-family: var(--font-display); font-weight: 500; font-variation-settings: "opsz" 36;
+    font-size: var(--fs-def); line-height: 1.2; color: var(--color-text); max-width: 34ch;
+  }
+  .hero__pometa { max-width: 60ch; }
+
+  .senses { display: grid; gap: 0; margin-top: var(--s1); border-top: 1px solid var(--color-line); }
+  .sense {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s1);
+    padding: var(--s1) var(--s2) var(--s1) var(--s3);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .sense::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--svc-tint);
+    clip-path: inset(0 0 100% 0); transition: clip-path 240ms var(--ease-out);
+  }
+  .sense__tab {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--svc-brand);
+    border-radius: 0 var(--radius-tab) var(--radius-tab) 0;
+    transform-origin: top center;
+    animation: tab-grow 400ms var(--ease-out) both;
+  }
+  .sense__n {
+    font-family: var(--font-display); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: 2.25rem; line-height: 1; padding-top: 0.25rem; color: var(--svc-brand);
+  }
+  .sense__body { display: grid; gap: 0; min-width: 0; }
+  .sense__title, .sense__tel { min-height: 40px; }
+  .sense__title {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: 1.2;
+    color: var(--color-text); text-decoration: none; justify-self: start;
+    display: inline-flex; align-items: center; min-height: 44px; border-radius: 2px;
+  }
+  .sense__title:hover { color: var(--svc); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .sense__gloss { font-style: italic; font-size: var(--fs-note); color: var(--color-muted); line-height: 1.35; }
+  .sense__tel {
+    justify-self: start; display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--svc);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; border-radius: 2px;
+  }
+  .sense__tel:hover { text-decoration-thickness: 2px; }
+  .sense:active::before { clip-path: inset(0); }
+  @media (hover: hover) {
+    .sense:hover::before { clip-path: inset(0); }
+  }
+  @keyframes tab-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  @media (min-width: 640px) {
+    :global(.hero) { padding-block: var(--s5) var(--s6); }
+  }
+  @media (min-width: 1024px) {
+    :global(.hero) { padding-block: var(--s5); min-height: min(calc(100svh - var(--header-h)), 60rem); display: grid; align-content: center; }
+    .sense__title, .sense__tel { min-height: 44px; }
+    .hero__inner { gap: var(--s4); }
+    .hero__h1 { gap: var(--s3); }
+    .senses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); border-top: 0; margin-top: var(--s3); }
+    .sense {
+      grid-template-columns: 4rem minmax(0, 1fr); padding: var(--s4) var(--s3) var(--s3) 0;
+      border-bottom: 0; border-top: 1px solid var(--color-line);
+    }
+    .sense__tab { left: 0; right: 0; top: -1px; bottom: auto; width: auto; height: 8px; border-radius: 0 0 var(--radius-tab) var(--radius-tab); animation-duration: 600ms; animation-delay: calc(var(--i) * 80ms); }
+    .sense__body { grid-template-rows: auto auto 1fr; }
+    .sense__tel { align-self: end; }
+    .sense__title { font-size: clamp(1.5rem, 0.9rem + 0.9vw, 2rem); }
+    .sense__n { font-size: 4rem; text-align: right; padding-right: var(--s1); }
+    .sense__tel { font-size: 1.5rem; margin-top: var(--s1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sense__tab { animation: none; }
+    .sense::before { transition: none; }
+  }
+</style>

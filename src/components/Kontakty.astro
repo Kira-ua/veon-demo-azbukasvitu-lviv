@@ -1,0 +1,86 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { phones, emails, addresses, socials } from "../data/site";
+
+const groups = [
+  { t: "Курси та іспити", svc: "svc-kursy", list: phones.kursy },
+  { t: "Переклади", svc: "svc-pereklady", list: phones.pereklady },
+];
+---
+<Section id="kontakty" rec="U-R015,U-R002,U-R013" class="contacts" label="Контакти">
+  <div class="container contacts__inner">
+    <h2 class="contacts__title">Контакти</h2>
+
+    <ul class="addr" role="list" data-rec="U-R015">
+      {addresses.map((a) => (
+        <li class="addr__card">
+          <h3 class="addr__street">{a.street}</h3>
+          <p class="pometa">{a.note}</p>
+          <a class="link addr__map" href={a.map} target="_blank" rel="noopener noreferrer"><Icon name="map" />Відкрити на карті<span class="visually-hidden"> (Google Maps, нова вкладка)</span></a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="phones" data-rec="U-R002">
+      {groups.map((g) => (
+        <div class:list={["phones__group", g.svc]}>
+          <h3 class="phones__title">{g.t}</h3>
+          <ul role="list">
+            {g.list.map((p) => <li><a class="phones__tel tel" href={p.tel}><span class="visually-hidden">{g.t}: </span>{p.display}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="channels">
+      <div>
+        <h3 class="channels__title">Пошта</h3>
+        <ul role="list">{emails.map((e) => <li><a class="link channels__link" href={`mailto:${e}`}>{e}</a></li>)}</ul>
+      </div>
+      <div data-rec="U-R013,S-R003">
+        <h3 class="channels__title">Соцмережі</h3>
+        <ul role="list">{socials.map((s) => <li><a class="link channels__link" href={s.href} target="_blank" rel="noopener noreferrer">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}</ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.contacts) { padding-block: var(--section-gap); }
+  .contacts__inner { display: grid; gap: var(--s5); }
+  .contacts__title { font-size: var(--fs-h2); font-weight: 800; line-height: 1.05; }
+
+  .addr { display: grid; gap: var(--grid-gap); }
+  .addr__card { display: grid; gap: var(--s1); align-content: start; padding: var(--s4) var(--s3); border: 1px solid var(--color-line); border-top: 4px solid var(--color-text); }
+  .addr__street { font-size: var(--fs-h3); line-height: 1.2; }
+  .addr__map { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; justify-self: start; font-weight: 700; margin-top: var(--s1); }
+
+  .phones { display: grid; gap: var(--s4); }
+  .phones__group { border-top: 4px solid var(--svc-brand); padding-top: var(--s2); }
+  .phones__title { font-family: var(--font-body); font-size: var(--fs-body); font-weight: 700; color: var(--svc); margin-bottom: var(--s1); }
+  .phones__tel {
+    display: inline-flex; align-items: center; min-height: 48px;
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); color: var(--color-text);
+    text-decoration: underline; text-decoration-color: var(--svc-brand); text-decoration-thickness: 2px; text-underline-offset: 0.18em;
+    transition: color 200ms var(--ease-out);
+  }
+  .phones__tel:hover { color: var(--svc); }
+
+  .channels { display: grid; gap: var(--s4); }
+  .channels__title { font-family: var(--font-body); font-size: var(--fs-note); font-weight: 700; color: var(--color-muted); margin-bottom: var(--s1); }
+  .channels__link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-body); overflow-wrap: anywhere; }
+
+  @media (min-width: 768px) {
+    .addr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+    .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+  }
+  @media (min-width: 1024px) {
+    .contacts__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--s6); }
+    .contacts__title { grid-column: 1 / -1; }
+    .addr { grid-column: 1 / -1; }
+    .phones { grid-column: 1 / span 8; }
+    .channels { grid-column: 9 / span 4; grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

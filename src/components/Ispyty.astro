@@ -1,0 +1,28 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, FUTURE } from "../data/site";
+
+// B-F007; ЗНО as written on the client's site (U-R014: client decision ЗНО / НМТ)
+const exams = ["IELTS", "TOEFL", "ЗНО"];
+---
+<Section id="ispyty" rec="U-R004" class="entry entry--short svc-ispyty" label="Підготовка до іспитів">
+  <span class="index-tab" style="--step:2" data-reveal aria-hidden="true"><span class="index-tab__in">І</span></span>
+  <div class="container entry__grid">
+    <div class="entry__field" aria-hidden="true"><span class="entry__letter">І</span></div>
+    <header class="entry__head">
+      <h2 class="entry__title">Підготовка до іспитів</h2>
+      <p class="pometa entry__pometa">усі викладачі — магістри філології; заняття з носіями мови</p>
+    </header>
+    <div class="entry__body">
+      <ul class="exams" role="list">
+        {exams.map((e) => <li><FutureLink note={FUTURE} class="exam">{e}</FutureLink></li>)}
+      </ul>
+      <div class="action" data-rec="U-R002">
+        <a class="btn" href={phones.kursy[0].tel}><Icon name="phone" />Подзвонити на курси<span class="visually-hidden">: {phones.kursy[0].display}</span></a>
+        <p class="action__alt"><a class="link tel action__tel" href={phones.kursy[0].tel}><span class="visually-hidden">Підготовка до іспитів: </span>{phones.kursy[0].display}</a> <span class="action__or">або</span> <a class="link tel action__tel" href={phones.kursy[1].tel}><span class="visually-hidden">Підготовка до іспитів: </span>{phones.kursy[1].display}</a></p>
+      </div>
+    </div>
+  </div>
+</Section>

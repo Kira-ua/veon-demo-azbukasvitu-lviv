@@ -1,0 +1,167 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+
+const nav = [
+  { id: "kursy", label: "Курси", svc: "svc-kursy" },
+  { id: "pereklady", label: "Переклади", svc: "svc-pereklady" },
+  { id: "ispyty", label: "Іспити", svc: "svc-ispyty" },
+  { id: "pro-nas", label: "Про нас", svc: "" },
+  { id: "kontakty", label: "Контакти", svc: "" },
+];
+const groups = [
+  { title: "Курси та іспити", svc: "svc-kursy", list: phones.kursy },
+  { title: "Бюро перекладів", svc: "svc-pereklady", list: phones.pereklady },
+];
+---
+<header class="site-header" data-rec="U-R002,U-R010">
+  <div class="container header__row">
+    <a class="header__logo" href="#top" aria-label="Азбука Світу, на початок сторінки"><Logo size={40} /></a>
+
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul role="list">
+        {nav.map((n) => (
+          <li><a class:list={["nav-link", n.svc]} href={`#${n.id}`} data-spy={n.id}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone tel" href={phones.pereklady[0].tel}><span class="visually-hidden">Загальний телефон: </span>{phones.pereklady[0].display}</a>
+
+      <details class="pop callmenu" data-pop>
+        <summary class="callmenu__btn">
+          <Icon name="phone" />
+          <span class="callmenu__label">Подзвонити</span>
+          <Icon name="chevron" class="callmenu__chev" />
+        </summary>
+        <div class="pop__panel callmenu__panel">
+          <p class="callmenu__intro">Оберіть службу</p>
+          {groups.map((g) => (
+            <div class:list={["callmenu__group", g.svc]}>
+              <p class="callmenu__title">{g.title}</p>
+              <ul role="list">
+                {g.list.map((p) => (
+                  <li><a class="callmenu__tel tel" href={p.tel}><span class="visually-hidden">{g.title}: </span>{p.display}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+
+      <details class="pop burger" data-pop>
+        <summary class="burger__btn">
+          <Icon name="menu" class="burger__open" />
+          <Icon name="close" class="burger__close" />
+          <span class="visually-hidden">Меню</span>
+        </summary>
+        <div class="pop__panel burger__panel">
+          <nav aria-label="Меню">
+            <ul role="list">
+              {nav.map((n) => (
+                <li><a class:list={["burger__link", n.svc]} href={`#${n.id}`} data-spy={n.id}>{n.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .header__row { display: flex; align-items: center; gap: var(--s2); height: var(--header-h); }
+  .header__logo { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; margin-right: auto; border-radius: 2px; }
+
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: var(--s1); }
+  .nav-link {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.75rem;
+    font-size: 1.0625rem; color: var(--color-text); text-decoration: none; border-radius: 2px;
+    transition: color 200ms var(--ease-out);
+  }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: -14px; height: 4px;
+    background: var(--svc-brand, var(--color-text));
+    border-radius: 0 0 var(--radius-tab) var(--radius-tab);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform 200ms var(--ease-out);
+  }
+  .nav-link:hover { color: var(--svc, var(--color-text)); }
+  .nav-link:hover::after { transform: scaleX(0.4); }
+  .nav-link.is-active { color: var(--svc, var(--color-text)); font-weight: 700; }
+  .nav-link.is-active::after { transform: scaleX(1); }
+
+  .header__actions { display: flex; align-items: center; gap: var(--s1); }
+  .header__phone { display: none; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--color-text); text-decoration: none; padding-inline: var(--s1); min-height: 44px; align-items: center; border-radius: 2px; }
+  .header__phone:hover { color: var(--color-kursy); }
+
+  .pop { position: relative; }
+  .pop summary { list-style: none; cursor: pointer; }
+  .pop summary::-webkit-details-marker { display: none; }
+
+  .callmenu__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s1);
+    min-width: 44px; min-height: 44px; padding: 0 0.625rem;
+    color: var(--color-bg); background: var(--color-text); border-radius: var(--radius);
+    font-weight: 700; font-size: 1.0625rem;
+    transition: background-color 200ms var(--ease-out);
+  }
+  .callmenu__btn:hover { background: color-mix(in srgb, var(--color-text) 82%, var(--color-muted)); }
+  .callmenu__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :global(.callmenu__chev) { display: none; transition: transform 200ms var(--ease-out); }
+  .callmenu[open] :global(.callmenu__chev) { transform: rotate(180deg); }
+
+  .pop__panel {
+    position: absolute; right: 0; top: calc(100% + 10px); z-index: 60;
+    background: var(--color-bg); border: 1px solid var(--color-line); border-radius: var(--radius);
+    box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
+  .pop:not([open]) .pop__panel { display: none; }
+  .pop[open] .pop__panel { animation: pop-in 200ms var(--ease-out); }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .callmenu__panel { position: fixed; left: var(--gutter); right: var(--gutter); top: calc(var(--header-h) + 4px); padding: var(--s2) var(--s3) var(--s3); display: grid; gap: var(--s2); }
+  .callmenu__intro { font-style: italic; color: var(--color-muted); font-size: var(--fs-note); }
+  .callmenu__group { border-top: 4px solid var(--svc-brand); padding-top: var(--s1); }
+  .callmenu__title { font-weight: 700; font-size: var(--fs-note); color: var(--svc); }
+  .callmenu__tel { display: flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; color: var(--color-text); text-decoration: none; border-radius: 2px; }
+  .callmenu__tel:hover { color: var(--svc); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .burger__btn { display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-text); border: 1px solid var(--color-line); border-radius: var(--radius); }
+  .burger__btn :global(.icon) { grid-area: 1 / 1; width: 24px; height: 24px; }
+  :global(.burger__close) { opacity: 0; }
+  .burger[open] :global(.burger__open) { opacity: 0; }
+  .burger[open] :global(.burger__close) { opacity: 1; }
+  .burger__panel { position: fixed; left: 0; right: 0; top: var(--header-h); border-radius: 0; border-inline: 0; padding: var(--s2) var(--gutter) var(--s4); }
+  .burger__panel ul { display: grid; }
+  .burger__link {
+    display: flex; align-items: center; gap: var(--s2); min-height: 56px;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--color-text); text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .burger__link::before { content: ""; width: 6px; height: 1.5rem; background: var(--svc-brand, var(--color-line)); border-radius: 0 var(--radius-tab) var(--radius-tab) 0; }
+  .burger__link.is-active { color: var(--svc, var(--color-text)); }
+
+  @media (min-width: 1024px) {
+    .header__nav { display: block; }
+    .burger { display: none; }
+    .callmenu__btn { padding: 0 1rem; min-height: 48px; }
+    .callmenu__panel { position: absolute; left: auto; right: 0; top: calc(100% + 10px); width: 18rem; }
+    .callmenu__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    :global(.callmenu__chev) { display: block; width: 16px; height: 16px; }
+  }
+  @media (min-width: 1200px) {
+    .header__phone { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pop[open] .pop__panel { animation: none; }
+  }
+</style>

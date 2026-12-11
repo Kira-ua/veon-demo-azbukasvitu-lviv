@@ -1,0 +1,62 @@
+/* Hallmark · shape: dictionary entry (headword + three numbered senses, then one article per service) · genre: editorial · theme: custom · job: book + hire · idea: "Азбука Світу — словник, відкритий на вашій літері: три значення = три служби" · vibe: "словник, точний, чистий, кольоровий, львівський"
+ * paper: #FFFFFF · surface: absolute · accent: #ED1846 · display: Literata · body: Arsenal · hero: headword H1 with three numbered senses as doors, each with its service phone · nav: anchors with coloured index tab under the active item, phone and call menu · footer: white imprint with the seven-colour logo strip · imagery: none · signature: thumb-index tabs stepping down the right edge, one colour per service
+ * axes: light/roman-serif/chromatic-crimson · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the client has no usable photos, so type (languages in their own scripts, big numbers) carries the page instead of stand-ins */
+/* Hallmark · waive 7b · --color-bg #FFFFFF and white text on service colours · concept.md 5 Look: the page is a white dictionary page in the client's own clean logo colours; a tinted or cream paper is listed there as spent */
+/* Hallmark · answered F19 · Literata 500 sets the definition of the headword and the bureau lead as concept.md 5.3 asks; 700 and 800 are headwords and numbers, 400 is the Arsenal body */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system, no second one. */
+:root {
+  /* palette 5.2 */
+  --color-bg: #FFFFFF;
+  --color-text: #1B1A1F;
+  --color-muted: #5C5A63;
+  --color-line: #D7D5DC;
+  --color-accent: #ED1846;
+  --color-kursy: #C40F3B;
+  --color-kursy-tint: #FBE8EC;
+  --color-pereklady-brand: #00879E;
+  --color-pereklady: #006E80;
+  --color-pereklady-tint: #E5F2F4;
+  --color-ispyty: #661773;
+  --color-ispyty-tint: #F2E9F3;
+  --color-dark: #1B1A1F;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #B9B7C0;
+  --color-focus: #1B1A1F;
+  /* logo spectrum: logo and footer strip only */
+  --spec-1: #43C3EA;
+  --spec-2: #00879E;
+  --spec-3: #661773;
+  --spec-4: #ED1846;
+  --spec-5: #557337;
+  --spec-6: #9CB53F;
+  --spec-7: #E4E317;
+
+  /* type 5.3 */
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+  --font-body: "Arsenal", "Segoe UI", system-ui, sans-serif;
+  --font-cjk: "Noto Serif SC", "Noto Serif JP", "Yu Mincho", "SimSun", serif;
+  --fs-word: clamp(2.5rem, 0.8rem + 8vw, 8rem);        /* 44 → 128 */
+  --fs-big: clamp(3.5rem, 2.1rem + 5.71vw, 6rem);      /* 56 → 96 */
+  --fs-h2: clamp(2.25rem, 1.6rem + 2.67vw, 4rem);      /* 36 → 64 */
+  --fs-def: clamp(1.5rem, 1.08rem + 1.52vw, 2.5rem);   /* 24 → 40 */
+  --fs-h3: clamp(1.375rem, 1.14rem + 0.95vw, 2rem);    /* 22 → 32 */
+  --fs-body: clamp(1.0625rem, 1.016rem + 0.19vw, 1.1875rem); /* 17 → 19 */
+  --fs-note: clamp(0.9375rem, 0.89rem + 0.19vw, 1.0625rem);  /* 15 → 17 */
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);   /* 14 → 15 */
+
+  /* rhythm 5.4: 8, 16, 24, 32, 48, 72, 112, 160 */
+  --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 3rem; --s6: 4.5rem; --s7: 7rem; --s8: 10rem;
+  --section-gap: clamp(4.5rem, 2.4rem + 8.4vw, 10rem);
+  --gutter: clamp(1.25rem, 5.71vw - 0.14rem, 5rem);
+  --grid-gap: clamp(1rem, 0.8rem + 0.76vw, 1.5rem);
+  --space: var(--gutter);
+  --container: 1280px;
+  --header-h: 64px;
+
+  --radius: 4px;
+  --radius-tab: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+}
+@media (min-width: 1024px) { :root { --header-h: 72px; } }

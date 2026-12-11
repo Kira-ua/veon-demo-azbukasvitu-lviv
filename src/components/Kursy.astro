@@ -1,0 +1,81 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, FUTURE } from "../data/site";
+
+// 9 languages named on the client's site (concept 5.1); the 10th is not named there, so it is not shown
+const langs = [
+  { uk: "Англійська", own: "English", lang: "en" },
+  { uk: "Німецька", own: "Deutsch", lang: "de" },
+  { uk: "Польська", own: "polski", lang: "pl" },
+  { uk: "Італійська", own: "italiano", lang: "it" },
+  { uk: "Іспанська", own: "español", lang: "es" },
+  { uk: "Французька", own: "français", lang: "fr" },
+  { uk: "Чеська", own: "čeština", lang: "cs" },
+  { uk: "Китайська", own: "中文", lang: "zh", cjk: true },
+  { uk: "Японська", own: "日本語", lang: "ja", cjk: true },
+];
+// B-F004 + concept 5.1
+const formats = [
+  { m: "а)", t: "Тестування", d: "почніть з визначення рівня: їх у нас 50" },
+  { m: "б)", t: "Для дорослих", d: "10 мов, 50 рівнів складності" },
+  { m: "в)", t: "Для дітей", d: "оберіть зручну з двох адрес у Львові:", near: true },
+  { m: "г)", t: "Для бізнесу", d: "мовні курси для працівників компаній" },
+  { m: "ґ)", t: "Онлайн", d: "навчання з будь-якого міста України" },
+];
+---
+<Section id="kursy" rec="U-R004" class="entry svc-kursy" label="Мовні курси">
+  <span class="index-tab" style="--step:0" data-reveal aria-hidden="true"><span class="index-tab__in">К</span></span>
+  <div class="container entry__grid">
+    <div class="entry__field" aria-hidden="true"><span class="entry__letter">К</span></div>
+    <header class="entry__head">
+      <h2 class="entry__title">Мовні курси</h2>
+      <p class="pometa entry__pometa">10 мов, 50 рівнів складності; для дорослих, дітей і компаній, у класі або онлайн</p>
+    </header>
+
+    <div class="entry__body">
+      <div class="block">
+        <h3 class="block__title">Мови</h3>
+        <ul class="langs" role="list">
+          {langs.map((l) => (
+            <li class="lang">
+              <FutureLink note={FUTURE} class="lang__link">
+                <span class="lang__uk">{l.uk}</span>
+                <span class:list={["lang__own", { "lang__own--cjk": l.cjk }]} lang={l.lang}>{l.own}</span>
+              </FutureLink>
+            </li>
+          ))}
+        </ul>
+        <p class="pometa langs__note">Повний перелік мов і розклад груп підкажемо телефоном.</p>
+      </div>
+
+      <div class="block">
+        <h3 class="block__title">Формати</h3>
+        <ol class="senses-list" role="list">
+          {formats.map((f) => (
+            <li class="sub">
+              <span class="sub__m" aria-hidden="true">{f.m}</span>
+              <div class="sub__body">
+                <FutureLink note={FUTURE} class="sub__title">{f.t}</FutureLink>
+                <p class="sub__d">{f.d}{f.near && <>{" "}<a class="link sub__near" href="#kontakty">Адреси</a></>}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="action" data-rec="U-R002">
+        <a class="btn" href={phones.kursy[0].tel}><Icon name="phone" />Почати з тестування<span class="visually-hidden">: подзвонити {phones.kursy[0].display}</span></a>
+        <p class="action__alt">
+          <a class="link tel action__tel" href={phones.kursy[0].tel}>{phones.kursy[0].display}</a>
+          <span class="action__or">або</span>
+          <a class="link tel action__tel" href={phones.kursy[1].tel}>{phones.kursy[1].display}</a>
+        </p>
+        <p class="action__note">Вартість навчання підкажемо телефоном.</p>
+      </div>
+
+      <p class="see-also">див. також: <a class="link" href="#ispyty">Підготовка до іспитів</a></p>
+    </div>
+  </div>
+</Section>

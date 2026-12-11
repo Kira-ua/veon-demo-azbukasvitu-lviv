@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, estimateMailto, FUTURE } from "../data/site";
+
+// B-F006 + translations-mobile-fold.png / -s06.png
+const groups = [
+  { m: "а)", t: "Документи", items: ["нотаріальний переклад", "апостиль", "легалізація"], d: "документи РАЦС, дипломи, довідки, документи для виїзду та візи" },
+  { m: "б)", t: "Галузеві", items: ["юридичний", "економічний", "медичний", "технічний"], d: "для компаній і приватних осіб" },
+  { m: "в)", t: "Формат", items: ["письмовий", "усний"], d: "з і на понад 99 мов" },
+];
+---
+<Section id="pereklady" rec="U-R004,U-R005" class="entry svc-pereklady" label="Бюро перекладів">
+  <span class="index-tab" style="--step:1" data-reveal aria-hidden="true"><span class="index-tab__in">П</span></span>
+  <div class="container entry__grid">
+    <div class="entry__field" aria-hidden="true"><span class="entry__letter">П</span></div>
+    <header class="entry__head">
+      <h2 class="entry__title">Бюро перекладів</h2>
+      <p class="lead" data-rec="U-R005">Перекладаємо з і на 99+ мов, терміново — на сьогодні, а консультація безкоштовна.</p>
+    </header>
+
+    <div class="entry__body">
+      <div class="groups">
+        {groups.map((g) => (
+          <div class="group">
+            <h3 class="group__title"><span class="group__m" aria-hidden="true">{g.m}</span>{g.t}</h3>
+            <ul class="group__list" role="list">
+              {g.items.map((i) => <li><FutureLink note={FUTURE} class="group__item">{i}</FutureLink></li>)}
+            </ul>
+            <p class="pometa">{g.d}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="action action--pair" data-rec="U-R002,U-R005">
+        <div class="action__col">
+          <a class="btn" href={phones.pereklady[0].tel}><Icon name="phone" />Подзвонити в бюро</a>
+          <p class="action__alt">
+            <a class="link tel action__tel" href={phones.pereklady[0].tel}><span class="visually-hidden">Бюро перекладів: </span>{phones.pereklady[0].display}</a>
+            <span class="action__or">або</span>
+            <a class="link tel action__tel" href={phones.pereklady[1].tel}><span class="visually-hidden">Бюро перекладів: </span>{phones.pereklady[1].display}</a>
+          </p>
+        </div>
+        <div class="action__col">
+          <a class="btn btn--ghost" href={estimateMailto}><Icon name="mail" />Надіслати фото документа</a>
+          <p class="action__note">Лист на office@azbukasvitu.lviv.ua: вкажіть мову, тип документа, чи потрібні нотаріус або апостиль, і термін — розрахуємо вартість.</p>
+        </div>
+      </div>
+
+      <p class="clients">Нам довіряють: atlasglobal, Galicia, Рукавичка, Synevo.</p>
+    </div>
+  </div>
+</Section>
